@@ -1,13 +1,9 @@
-pub mod constants;
 pub mod error;
 pub mod instructions;
-pub mod state;
 
 use anchor_lang::prelude::*;
 
-pub use constants::*;
 pub use instructions::*;
-pub use state::*;
 
 declare_id!("DAohVHECyrVN5rfeQe4GEhCVZqypNYShPs9MaSYHa4wd");
 
@@ -15,11 +11,11 @@ declare_id!("DAohVHECyrVN5rfeQe4GEhCVZqypNYShPs9MaSYHa4wd");
 pub mod token2022_transfer_fees {
     use super::*;
 
-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        crate::instructions::initialize::handle_initialize(ctx)
-    }
-
-    pub fn increment(ctx: Context<Increment>) -> Result<()> {
-        crate::instructions::increment::handle_increment(ctx)
+    pub fn initialize(
+        ctx: Context<Initialize>,
+        transfer_fee_basis_points: u16,
+        maximum_fee: u64,
+    ) -> Result<()> {
+        instructions::initialize::handle_initialize(ctx, transfer_fee_basis_points, maximum_fee)
     }
 }
