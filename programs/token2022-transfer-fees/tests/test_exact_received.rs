@@ -56,7 +56,10 @@ fn example_c_max_fee_caps_the_gross_up() {
     let mut env = funded(100, 5_000);
     assert_eq!(send_plain(&mut env, 1_000_000), (995_000, 5_000));
     assert_eq!(send_exact(&mut env, 1_000_000), (1_005_000, 1_000_000, 5_000));
-    // the cap starts at 500000 sent: 494999 + 5000 = 499999 still pays the full 5000
+    // the fee hits the cap once 499901 is sent: ceil(4999.01) = 5000
+    assert_eq!(send_plain(&mut env, 499_900), (494_901, 4_999));
+    assert_eq!(send_plain(&mut env, 499_901), (494_901, 5_000));
+    assert_eq!(send_exact(&mut env, 494_901), (499_900, 494_901, 4_999));
     assert_eq!(send_exact(&mut env, 494_999), (499_999, 494_999, 5_000));
 }
 
