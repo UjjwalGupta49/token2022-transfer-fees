@@ -22,4 +22,8 @@ pub mod token2022_transfer_fees {
     pub fn transfer(ctx: Context<Transfer>, amount: u64) -> Result<()> {
         instructions::transfer::handle_transfer(ctx, amount)
     }
+
+    pub fn harvest<'info>(ctx: Context<'info, Harvest<'info>>) -> Result<()> {
+        instructions::harvest::handle_harvest(ctx)
+    }
 }
