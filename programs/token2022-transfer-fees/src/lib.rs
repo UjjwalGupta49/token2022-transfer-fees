@@ -26,4 +26,16 @@ pub mod token2022_transfer_fees {
     pub fn harvest<'info>(ctx: Context<'info, Harvest<'info>>) -> Result<()> {
         instructions::harvest::handle_harvest(ctx)
     }
+
+    pub fn withdraw(ctx: Context<Withdraw>) -> Result<()> {
+        instructions::withdraw::handle_withdraw(ctx)
+    }
+
+    pub fn update_fee(
+        ctx: Context<UpdateFee>,
+        transfer_fee_basis_points: u16,
+        maximum_fee: u64,
+    ) -> Result<()> {
+        instructions::update_fee::handle_update_fee(ctx, transfer_fee_basis_points, maximum_fee)
+    }
 }
