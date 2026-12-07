@@ -18,4 +18,8 @@ pub mod token2022_transfer_fees {
     ) -> Result<()> {
         instructions::initialize::handle_initialize(ctx, transfer_fee_basis_points, maximum_fee)
     }
+
+    pub fn transfer(ctx: Context<Transfer>, amount: u64) -> Result<()> {
+        instructions::transfer::handle_transfer(ctx, amount)
+    }
 }
